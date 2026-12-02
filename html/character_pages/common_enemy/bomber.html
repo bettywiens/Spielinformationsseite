@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bombio</title>
+    <link rel="icon" type="image/x-icon" href="/images/kirby/characters/common_enemy/KA_Bomber.png">
+    <link rel="stylesheet" href="/css/homepage_styles.css">
+    <link rel="stylesheet" href="/css/character_page_styles.css">
+</head>
+<body>
+    <div id="index" hidden>2</div>
+    <div id="filter">
+    </div>
+    <div id="sidemenu">
+        <img id="close_sidemenu" src="/images/kirby/menu/kreuz.png">
+        <div class="sidemenu_title">
+            Seiten
+        </div>
+        <hr>
+        <a href="/html/charaktere.html" class="sidemenu_element">
+            🧍 Charaktere
+        </a>
+        <a href="/html/welten.html" class="sidemenu_element">
+            🌎 Welten
+        </a>
+        <a href="/html/quiz.html" class="sidemenu_element">
+            ❓ Quiz
+        </a>
+        <a href="/html/ueberDasSpiel.html" class="sidemenu_element" id="link">
+            ⭐ Über das Spiel
+        </a>
+        <br>
+        <br>
+        <div class="sidemenu_title">
+            Sonstiges
+        </div>
+        <hr>
+        <a class="sidemenu_element">
+            🖼️ Galerie
+        </a>
+        <a class="sidemenu_element">
+            📝 Forum
+        </a>
+        <a class="sidemenu_element">
+            📧 Kontakt
+        </a>
+    </div>
+    <header> <!--Navigation-->
+
+        <img src="/images/kirby/menu/menu.png" class="menu" id="openSidemenu">
+
+        <a href="/html/homepage.html">
+            <img src="/images/kirby/menu/kirby.png" class="logo">
+            <img src="/images/kirby/menu/titel.PNG" class="logo">
+        </a>
+        
+        <nav>
+            <input type="search" placeholder="🔎 Suchen">
+            <a class="nav_element">
+                <img src="\images\kirby\menu\three_dots.png">
+            </a>
+            <a class="nav_element">
+                <img src="/images/kirby/menu/profile.png">
+            </a>
+            <a class="nav_element">
+                <img src="/images/kirby/menu/Einstellungen.png">
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content_strip">
+
+            <div class="character_grid_container"> <!-- in neue css Datei -->
+                
+                <div class="character_description_text" id="character_container"> 
+                    <h1 id="title_name">⚡ </h1>
+                    <div id="character_description">
+                    </div>
+                </div>
+
+                <div class="character_box">
+                    <div class="character_name" id="card_name">
+                        
+                    </div>
+                    <div class="character_image border_bottom">
+                        <img src="/images/kirby/characters/common_enemy/KA_Bomber.png">
+                    </div>
+                    
+                    <div class="features border_bottom">
+                        <div>
+                            <b>Fähigkeiten</b>
+                        </div>
+                        <div id="skills">
+                        </div>
+                    </div>
+                    <div class="features light_pink border_bottom">
+                        <div>
+                            <b>Erster Auftritt</b>
+                        </div>
+                        <div id="first_appear">
+                        </div>
+                    </div>
+                    <div class="features border_bottom_round">
+                        <div>
+                            <b>Letzter Auftritt</b>                            
+                        </div>
+                        <div id="last_appear">
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="footer_container">
+            <p>Footer</p>
+        </div> 
+    </footer>
+
+    <script src="/script/character_info.js"></script>
+    <script src="/script/character_page.js">
+        
+    </script>
+    <script src="/script/homepage.js"></script>
+</body>
+</html>
