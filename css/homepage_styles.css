@@ -48,7 +48,7 @@ body
 
     padding: 25px;
     width:15.8vw;
-    min-height:100%;
+    min-height:94%;
 
     color: black;
     font-size: 1.3rem;
@@ -142,23 +142,89 @@ nav
 main
 {
     /* border: 2px solid red; */
-    background-image: url(/images/kirby/menu/backgrounds/background_kirby_website.jpeg);
+    background-image: url("/images/kirby/menu/backgrounds/strip_background.jpeg");
     background-size: cover;
     display: flex;
     justify-content: center;
-    height: fit-content;
+    /* height: fit-content; */
+
+    .gallery
+    {
+        height: 1500px;
+    }
 
     .content_strip
     {
+        display: flex;
+        flex-wrap: wrap;
         width: 65vw;
-        background-image: url("/images/kirby/menu/backgrounds/strip_background.jpeg");
+        background-color: rgb(205, 237, 255, 0.4);
         background-size: cover;
         /* height: fit-content; */
         padding: 25px;
+        justify-content: center;
+        
+        .type_container
+        {
+            display: flex;
+            flex-direction: row;
+            
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            /* height: 100vh; */
+            gap: 30px;
+            width: fit-content;
+            margin-bottom: 30px;
+            /* margin-left: 10%;
+            margin-right: 10%; */
+            
+            
+            .character_card
+            {
+
+                /* margin: 0 10px; */
+                display: flex;
+                flex-direction: column;
+   
+                /* margin: 0 5vw 5vh 0; */
+                width: 20%;
+                min-width: 210px; /* Wenn nicht mehr genug Platz ist soll die Karte nach unten springen*/
+                height: 40vh;
+                
+                border: 1px solid var(--border-blue);
+                border-radius: 15px 15px;
+                box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+                background-color: var(--light-blue);
+                
+                & img
+                {
+                    border: 1px solid var(--border-blue);
+                    border-radius: 15px 15px 0 0;
+                    box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+
+                    width: 100%; /* Damit sich die Groeße des Bildes an den Container */
+                    height: 70%;
+                    object-fit: cover; /* Macht, dass Bild sich an Größe der Box anpasst ohne verformt zu werden*/          
+                    background-color: var(--lighter-blue);
+                }
+
+                & p
+                {
+
+                    padding: 5px;
+                    text-align: center;
+                    align-self: center;
+                    font-weight: bolder;
+                    font-size: 1.2rem;
+                    color: var(--dark-blue);
+                } 
+
+            }
+        }
 
     }
 
-    .first_header 
+    .text_header 
     {        
         border: 1px solid var(--border-blue);
         border-radius: 15px;
@@ -169,7 +235,7 @@ main
         font-weight: bold;
         color: var(--dark-blue);
         
-        padding: 0 20px;
+        padding: 20px 20px;
     }
 
     .card_container
