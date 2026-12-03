@@ -10,6 +10,9 @@ function showSideMenu()
             Seiten
         </div>
         <hr>
+        <a href="/html/homepage.html" class="sidemenu_element">
+            🏠 Home
+        </a>
         <a href="/html/charaktere.html" class="sidemenu_element">
             🧍 Charaktere
         </a>

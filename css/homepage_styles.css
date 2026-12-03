@@ -9,13 +9,14 @@
     --border-blue: rgb(94, 126, 145);
     --blue: #2659D9;
     --dark-blue: #382895;
-    --dark-blue-opaque:#3828955b;;
+    --dark-blue-opaque:#3828955b;
+    --hr-color: rgb(37, 67, 165);
 }
 
 hr
 {
     border: none;
-    border-top: 3.5px solid var(--border-pink);
+    border-top: 3.5px solid var(--hr-color);
     margin: 20px 0 10px 0;
 }
 
