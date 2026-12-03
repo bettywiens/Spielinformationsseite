@@ -1,0 +1,13 @@
+        name: "",
+        level:,
+        features: "",
+        first_appear: "",
+        last_appear: "",
+        description: "", 
+        image_path: ""
+
+
+
+        /html/character_pages/boss/knight.html
+
+        /html/character_pages/playable/kirby.html

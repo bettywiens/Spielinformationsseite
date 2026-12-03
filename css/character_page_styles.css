@@ -40,12 +40,30 @@
             margin-top: 0;
             color: var(--dark-blue);
         }
+
+        a
+        {
+            text-decoration: none;
+            color: var(--border-pink);
+
+            &:hover
+            {
+                color: var(--pink);
+            }
+
+            &:visited
+            {
+                text-decoration: none;
+            }
+        }
     }
     
 }
 
 .character_box
 {
+
+
     display:grid;
     grid-template-rows: 0.5fr 3fr;
     border: 2px solid red;
