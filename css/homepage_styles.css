@@ -1,16 +1,21 @@
 :root
 {
     --light-pink: #F9AFD2;
-    --pink:#ff9eb3;;
+    --pink:#ff9eb3;
+    --opaque-pink: #ff9eb3a8;
+    --lighter-pink:#ffd4e8;
     --border-pink: rgb(212, 55, 82);
     --border-pink-opaque: rgba(212, 55, 81, 0.514);
     --lighter-blue: rgb(230, 246, 255);
     --light-blue: rgb(205, 237, 255);
+    --sky-blue: #72CCFC;
     --border-blue: rgb(94, 126, 145);
     --blue: #2659D9;
     --dark-blue: #382895;
     --dark-blue-opaque:#3828955b;
     --hr-color: rgb(37, 67, 165);
+    --yellow: #F6CE19;
+    --dark-yellow: #ffd000;
 }
 
 hr
@@ -339,7 +344,8 @@ main
         .quiz_container
         {
             width: 80%;
-            height: 30vh; /*temporär*/
+            /* height: fit-content; temporär */
+            /* height: 65vh; */
             justify-self: center;
             background-color: var(--lighter-blue);
             border: 1px solid var(--border-blue);
@@ -349,17 +355,132 @@ main
             display: grid;
             grid-template-rows: 0.5fr 2fr;
             padding: 20px;
+            
+                    
 
             .answers
             {
                 .answer-button
                 {
+                    border: 1px solid var(--border-blue);
+                    border-radius: 15px;
+                    box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
                     text-align:start;
+                    padding: 1rem;
+                    margin: 0.5rem 0.5rem 0.5rem 0;
                     width: 100%;
+                    font-size: 1rem;
+                
+                    &:enabled
+                    {
+                        &:hover
+                        {
+                            background-color: var(--opaque-pink);
+                            color: white;
+                        }
+                    }
+
 
                 }
                 display: flex;
                 flex-direction: column;
+                margin-bottom: 1rem;
+            }
+
+            #question
+            {
+                height: 2rem;
+                align-self: center;
+                text-align: center;
+                font-size: 1.5rem;
+                padding: 0.9rem 0;
+            }
+
+            #explanation
+            {
+                background-color: var(--lighter-pink);
+                border: 1px solid var(--border-blue);
+                border-radius: 15px;
+                box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+                padding: 1rem;
+                margin: 1rem 0;
+                
+            }
+
+            .buttons_quiz
+            {
+                align-self: end;    
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                /* flex-direction: flex-end; */
+                justify-content: space-between;
+                height: 3rem;
+
+            }
+
+            #continue_button
+            {         
+                grid-column: 3;
+                justify-self: end;       
+
+                &:disabled
+                {
+                    background-color: lightgrey;
+                    color: grey;
+                }
+
+                &:enabled
+                {
+                    color: var(--border-pink);
+                }
+
+                &:hover
+                {
+                    background-color: var(--opaque-pink);
+                    color: white;
+                }
+            }
+
+            #answer_button
+            {
+                grid-column: 2;
+                justify-self: center;
+                
+                &:hover
+                {
+                    background-color: var(--opaque-pink);
+                    color: white;
+                }
+            }
+
+            #back_button
+            {
+                &:disabled
+                {
+                    background-color: lightgrey;
+                    color: grey;
+                }
+
+                &:enabled
+                {
+                    color: var(--border-pink);
+                }
+
+                &:hover
+                {
+                    background-color: var(--opaque-pink);
+                    color: white;
+                }
+            }
+
+            .button_style
+            {
+                border: 1px solid var(--border-blue);
+                border-radius: 15px;
+                box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+                height: 3rem;
+                width: 7rem;
             }
         }
 
@@ -481,4 +602,23 @@ footer
 .pink
 {
     color: var(--border-pink);
+}
+
+.correct
+{
+    background-color: green;
+    color: white;
+}
+
+.false
+{
+    background-color: red;
+    color:white;
+}
+
+.chosen
+{
+    color: white;
+    background-color: var(--sky-blue);
+    
 }

@@ -2,7 +2,8 @@ const index = document.getElementById("index").innerHTML;
 
 const character_grid_container = document.getElementById("character_grid_container");
 
-const aktueller_charakter = character_info_german[index];
+// !! Variable auf englisch
+const aktueller_charakter = character_info_german[index]; 
 
 let image_path = aktueller_charakter.image_path;
 
@@ -69,7 +70,6 @@ const container = document.getElementById("character_container");
 
 function putInTextGerman() 
 {
-    
 
     if (aktueller_charakter.type == "playable")
     {

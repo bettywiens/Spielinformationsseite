@@ -9,8 +9,10 @@ let answerButton;
 let continueButton;
 let backButton;
 
+const explanationContainer = document.getElementById("explanation");
 const questionElement = document.getElementById("question");
 const answerElement = document.getElementById("answers");
+const questionCounter = document.getElementById("question_counter");
 continueButton = document.getElementById("continue_button");
 backButton = document.getElementById("back_button");
 
@@ -21,6 +23,8 @@ function showQuestion()
 
     continueButton.disabled = true;
 
+    explanationContainer.style.display = "none";
+
     if (currentQuestionIndex == quizfragenGerman.length - 1)
     {
         continueButton.textContent = "Quiz beenden";
@@ -29,6 +33,10 @@ function showQuestion()
     {
         continueButton.textContent = "Weiter";
     }
+
+    questionCounter.innerHTML = `
+        Frage: ${currentQuestionIndex + 1} / ${quizfragenGerman.length}
+    `;
 
     backButton.style.display = currentQuestionIndex == 0 ? "none" : "block";
 
@@ -76,9 +84,7 @@ function showQuestion()
         answerElement.appendChild(button);
     });
 
-    answerButton = document.createElement("button");
-
-    answerButton.textContent = "Antwort prüfen";
+    answerButton = document.getElementById("answer_button");    
 
     answerButton.style.display = "block";
 
@@ -91,9 +97,7 @@ function showQuestion()
         }
 
         checkAnswer(); // TO DO
-    });
-
-    answerElement.appendChild(answerButton);
+    });    
 
     if (checkedQuestions[currentQuestionIndex] == true)
     {
@@ -103,8 +107,10 @@ function showQuestion()
 
 function checkAnswer()
 {
+
     const currentQuestion = quizfragenGerman[currentQuestionIndex];
 
+    // Wenn 
     const wasChecked = checkedQuestions[currentQuestionIndex] == true;
 
     if (!wasChecked && answerChosen == currentQuestion.correctAnswer)
@@ -136,6 +142,14 @@ function checkAnswer()
     continueButton.disabled = false;
 
     checkedQuestions[currentQuestionIndex] = true;
+
+    // Erklärung muss eingefügt werden
+    explanationContainer.style.display = "block";
+    
+
+    explanationContainer.innerHTML = `
+    <b>Erklärung:</b> ${currentQuestion.explanation}
+    `;
 }
 
 showQuestion();
@@ -145,6 +159,7 @@ continueButton.addEventListener("click", function()
     if (currentQuestionIndex < quizfragenGerman.length - 1)
     {
         currentQuestionIndex++;
+        explanationContainer.style.display = "none";
         showQuestion();
     }
     else
@@ -158,9 +173,10 @@ continueButton.addEventListener("click", function()
 
 backButton.addEventListener("click", function()
 {
+    console.log("Zurück gedrückt");
     if (currentQuestionIndex > 0)
     {
-        aktuelleFrageIndex--;
+        currentQuestionIndex--;
         showQuestion();
     }
 });

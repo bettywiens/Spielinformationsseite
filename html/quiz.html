@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Kirby-Quiz</title>
+    <link rel="icon" type="image/x-icon" href="/images/kirby/menu/quiz_icon.png">
     <link rel="stylesheet" href="/css/homepage_styles.css">
 
 </head>
@@ -18,17 +19,20 @@
         <div class="content_strip">
             <div class="quiz_container">
 
+                <div id="question_counter">Frage:</div>
+
                 <div id="question"></div>
                 <div class="answers">
                     <div id="answers"></div>
-                    <div id="explanation" hidden></div>
+                    <div id="explanation"></div>
                 </div>
 
-                
+                <div class="buttons_quiz">
+                    <button id="back_button" class="button_style">Zurück</button>
+                    <button id="answer_button" class="button_style">Antwort prüfen</button>
+                    <button id="continue_button" class="button_style">Weiter</button>
+                </div>
             </div>
-            <button id="continue_button">Weiter
-            </button>
-            <button id="back_button">Zurück</button>
         </div>
     </main>
 
