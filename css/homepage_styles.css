@@ -387,24 +387,32 @@ main
                 margin-bottom: 1rem;
             }
 
-            #question
+            .container_upper_bar
             {
-                height: 2rem;
-                align-self: center;
-                text-align: center;
-                font-size: 1.5rem;
-                padding: 0.9rem 0;
-            }
+                display: flex;
+                gap: 1rem;
+                width: 100%;
 
-            #explanation
-            {
-                background-color: var(--lighter-pink);
-                border: 1px solid var(--border-blue);
-                border-radius: 15px;
-                box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
-                padding: 1rem;
-                margin: 1rem 0;
-                
+
+                #question_counter
+                {
+                    width: 20%;
+                }
+
+                #progess_bar
+                {
+                    align-self: center;
+                    width: 80%;
+                    height: 0.5rem;
+                    border: 1px solid black;
+
+                    #progress_content
+                    {
+                        width: 10%;
+                        height: 100%;
+                        background-color: #382895;
+                    }
+                }
             }
 
             .buttons_quiz
@@ -416,9 +424,30 @@ main
                 /* flex-direction: flex-end; */
                 justify-content: space-between;
                 height: 3rem;
-
+                
             }
 
+            #question
+            {
+                height: 2rem;
+                align-self: center;
+                text-align: center;
+                font-size: 1.5rem;
+                padding: 0.9rem 0;
+                color: var(--dark-blue);
+            }            
+
+            #explanation
+            {
+                background-color: var(--lighter-pink);
+                border: 1px solid var(--border-blue);
+                border-radius: 15px;
+                box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+                padding: 1rem;
+                margin: 1rem 0;
+                color: var(--dark-blue);
+            }
+            
             #continue_button
             {         
                 grid-column: 3;
@@ -446,6 +475,7 @@ main
             {
                 grid-column: 2;
                 justify-self: center;
+                color: var(--border-pink);
                 
                 &:hover
                 {

@@ -13,6 +13,11 @@ const explanationContainer = document.getElementById("explanation");
 const questionElement = document.getElementById("question");
 const answerElement = document.getElementById("answers");
 const questionCounter = document.getElementById("question_counter");
+const progressContainer = document.getElementById("progess_bar");
+const progressElement = document.getElementById("progress_content");
+
+
+
 continueButton = document.getElementById("continue_button");
 backButton = document.getElementById("back_button");
 
@@ -148,7 +153,7 @@ function checkAnswer()
     
 
     explanationContainer.innerHTML = `
-    <b>Erklärung:</b> ${currentQuestion.explanation}
+    <b>💡 Erklärung:</b> ${currentQuestion.explanation}
     `;
 }
 
@@ -158,7 +163,16 @@ continueButton.addEventListener("click", function()
 {
     if (currentQuestionIndex < quizfragenGerman.length - 1)
     {
-        currentQuestionIndex++;
+        currentQuestionIndex++;    
+        let width_filling = progressElement.offsetWidth;
+        let width_container = progressContainer.offsetWidth;
+        let width_filling_percent = (width_filling / width_container) * 100;
+
+        let pixel_per_question = width_container / quizfragenGerman.length;
+        let percent_per_question = (pixel_per_question / width_container) * 100;
+        let amount_to_add = width_filling_percent + percent_per_question;
+        // console.log(width);
+        progressElement.style.width = amount_to_add + "%";
         explanationContainer.style.display = "none";
         showQuestion();
     }
@@ -176,7 +190,16 @@ backButton.addEventListener("click", function()
     console.log("Zurück gedrückt");
     if (currentQuestionIndex > 0)
     {
-        currentQuestionIndex--;
+        let width_filling = progressElement.offsetWidth;
+        let width_container = progressContainer.offsetWidth;
+        let width_filling_percent = (width_filling / width_container) * 100;
+
+        let pixel_per_question = width_container / quizfragenGerman.length;
+        let percent_per_question = (pixel_per_question / width_container) * 100;
+        let amount_to_add = width_filling_percent - percent_per_question;
+
+        progressElement.style.width = amount_to_add + "%";
+        currentQuestionIndex--;                        
         showQuestion();
     }
 });
