@@ -16,12 +16,14 @@
     --hr-color: rgb(37, 67, 165);
     --yellow: #F6CE19;
     --dark-yellow: #ffd000;
+    --false-color: #931846;
+    --true-color: #2CC24F;
 }
 
 hr
 {
     border: none;
-    border-top: 3.5px solid var(--hr-color);
+    border-top: 3.5px solid var(--lighter-pink);
     margin: 20px 0 10px 0;
 }
 
@@ -382,6 +384,17 @@ main
 
 
                 }
+
+                & a
+                {
+                    text-decoration: none;
+                    color: var(--border-pink);
+
+                    &:hover
+                    {
+                        color: var(--border-blue);
+                    }
+                }
                 display: flex;
                 flex-direction: column;
                 margin-bottom: 1rem;
@@ -401,10 +414,14 @@ main
 
                 #progess_bar
                 {
+                    border: 1px solid var(--border-blue);
+                    border-radius: 15px;
+                    box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
                     align-self: center;
                     width: 80%;
                     height: 0.5rem;
                     border: 1px solid black;
+
 
                     #progress_content
                     {
@@ -429,9 +446,9 @@ main
 
             #question
             {
-                height: 2rem;
+                height: fit-content;
                 align-self: center;
-                text-align: center;
+                /* text-align: end; */
                 font-size: 1.5rem;
                 padding: 0.9rem 0;
                 color: var(--dark-blue);
@@ -514,6 +531,23 @@ main
             }
         }
 
+        .quiz_result_container
+        {
+            height: 50vh;
+            width: 80%;
+            justify-self: center;
+
+            background-color: var(--lighter-blue);
+            border: 1px solid var(--border-blue);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+
+            #result_header
+            {
+                text-align: center;
+                color: var(--dark-blue)
+            }
+        }
     }
 
     .text_header 
@@ -636,19 +670,32 @@ footer
 
 .correct
 {
-    background-color: green;
+    background-color: var(--true-color);
     color: white;
 }
 
-.false
+.false 
 {
-    background-color: red;
+    background-color: var(--false-color); 
     color:white;
 }
 
 .chosen
 {
+    &.false
+    {
+        background-color: var(--false-color);
+    }
+
+    &.correct
+    {
+        background-color: var(--true-color);
+        color: white;
+    }
+
     color: white;
     background-color: var(--sky-blue);
-    
 }
+
+
+

@@ -3,11 +3,15 @@ let answerChosen = null;
 let chosenAnswers = [];
 let checkedQuestions = [];
 let correctAnswers = 0;
+let falseAnswers = 0;
 
 let isExplantion = false;
 let answerButton;
 let continueButton;
 let backButton;
+let rating_string;
+
+
 
 const explanationContainer = document.getElementById("explanation");
 const questionElement = document.getElementById("question");
@@ -15,6 +19,12 @@ const answerElement = document.getElementById("answers");
 const questionCounter = document.getElementById("question_counter");
 const progressContainer = document.getElementById("progess_bar");
 const progressElement = document.getElementById("progress_content");
+
+const ergebnis_container = document.getElementById("quiz_result_container");
+const personal_message = document.getElementById("personal_message");
+
+const rating = document.getElementById("rating");
+
 
 
 
@@ -47,7 +57,7 @@ function showQuestion()
 
     const currentQuestion = quizfragenGerman[currentQuestionIndex];
 
-    questionElement.innerHTML = currentQuestion.question;
+    questionElement.innerHTML = "⭐ " + currentQuestion.question;
 
     answerElement.innerHTML = "";
 
@@ -133,11 +143,15 @@ function checkAnswer()
     if (answerChosen == currentQuestion.correctAnswer)
     {
         answerButtons[answerChosen].classList.add("correct");
+        rating_string = "Richtig: ";
+        correctAnswers++;
     }
     else
     {
         answerButtons[answerChosen].classList.add("false");
         answerButtons[currentQuestion.correctAnswer].classList.add("correct");
+        rating_string = "Falsch: ";
+        falseAnswers++;
     }
 
     isExplantion = true;
@@ -151,9 +165,9 @@ function checkAnswer()
     // Erklärung muss eingefügt werden
     explanationContainer.style.display = "block";
     
-
+    
     explanationContainer.innerHTML = `
-    <b>💡 Erklärung:</b> ${currentQuestion.explanation}
+    <b>💡 ${rating_string}</b> ${currentQuestion.explanation}
     `;
 }
 
@@ -181,6 +195,7 @@ continueButton.addEventListener("click", function()
         localStorage.setItem("correctAnswers", correctAnswers);
         localStorage.setItem("numberQuestions", quizfragenGerman.length);
 
+        window.location.href = "/html/quiz_ergebnis.html";
         // Hier muss noch was fürs Ergebnis hin
     }
 });
@@ -203,3 +218,10 @@ backButton.addEventListener("click", function()
         showQuestion();
     }
 });
+
+function showResult()
+{
+
+}
+
+showResult();

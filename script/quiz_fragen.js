@@ -22,7 +22,7 @@ const quizfragenGerman =
             "Kracko"
         ],
         correctAnswer: 2,        
-        explanation: "Der erste Endgegner ist Stumpf Stumpf am Ende des ersten Levels in Lololos Wäldchen.",
+        explanation: "Der erste Endgegner ist Stumpf Stumpf am Ende des ersten Levels in <a href='/html/welten.html#lololos_waeldchen'>Lololos Wäldchen</a>.",
     },
     {
         question: "Was ist Kirby's bekannteste und wichtigste Fähigkeit?",
@@ -34,7 +34,7 @@ const quizfragenGerman =
             "Abrollen"
         ],
         correctAnswer: 1,
-        explanation: "Kirby ist dafür bekannt sowohl Projektile als auch Gegner einzusaugen."
+        explanation: "<a href='/html/character_pages/playable/kirby.html'>Kirby</a> ist dafür bekannt sowohl Projektile als auch Gegner einzusaugen."
     },
     {
         question: "In welchem Jahr wurde Kirby's Adventure zuerst veröffentlicht?",
@@ -58,7 +58,7 @@ const quizfragenGerman =
             "Ball"
         ],
         correctAnswer: 1,
-        explanation: "Bonkers ist ein Zwischengegner, der mit einen Hammer auf Kirby losgeht, wodurch Kirby die Hammer-Fähigkeit bekommt wenn er in verschluckt."
+        explanation: "<a href=/html/character_pages/boss/bonkers.html>Bonkers</a> ist ein Zwischengegner, der mit einen Hammer auf <a href='/html/character_pages/playable/kirby.html'>Kirby</a> losgeht, wodurch <a href='/html/character_pages/playable/kirby.html'>Kirby</a> die Hammer-Fähigkeit bekommt wenn er in verschluckt."
     },
     {
         question: "Welches ist das meistverkaufte Kirby-Spiel?",
@@ -82,7 +82,7 @@ const quizfragenGerman =
             "8"
         ],
         correctAnswer: 3,
-        explanation: "Es gibt insgesamt 8 Welten mit mehreren Levels in Kirby's Adventure."
+        explanation: "Es gibt insgesamt 8 <a href='/html/welten.html'>Welten</a> mit mehreren Levels in Kirby's Adventure."
     },
     {
         question: "Woher stammt Kirby ursprünglich?",
@@ -93,7 +93,7 @@ const quizfragenGerman =
             "Buttermilchturm"
         ],
         correctAnswer: 1,
-        explanation: "Kirby stammt ursprünglich aus Dream Land auf dem Planeten Pop Star. Dort lebt er in einem kleinen, kuppelförmigen Haus."
+        explanation: "<a href='/html/character_pages/playable/kirby.html'>Kirby</a> stammt ursprünglich aus Dream Land auf dem Planeten Pop Star. Dort lebt er in einem kleinen, kuppelförmigen Haus."
     },
     {
         question: "Welches Königreich auf Pop Star wird von König Dedede regiert und beherbergt den Brunnen der Träume?",
@@ -117,6 +117,6 @@ const quizfragenGerman =
             "Jugendalter"
         ],
         correctAnswer: 2,
-        explanation: "Laut Nintendo gibt es kein festes, offizielles Alter für Kirby. Nach Betrachtungsweise schwankt die Antwort zwischen einem Kleinkind und mehreren hundert oder tausend Jahren."
+        explanation: "Laut Nintendo gibt es kein festes, offizielles Alter für <a href='/html/character_pages/playable/kirby.html'>Kirby</a>. Nach Betrachtungsweise schwankt die Antwort zwischen einem Kleinkind und mehreren hundert oder tausend Jahren."
     }
 ]
