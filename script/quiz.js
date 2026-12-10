@@ -39,6 +39,8 @@ backButton = document.getElementById("back_button");
 
 function showQuestion()
 {
+    console.log(localStorage.getItem("player_name"));
+
     counter = 0;
     answerChosen = null;
     isExplantion = false;

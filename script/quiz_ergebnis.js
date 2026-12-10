@@ -8,6 +8,9 @@ const amountFalseAnswers = numberQuestions - amountCorrectAnswers;
 const correctPercentage = amountCorrectAnswers / numberQuestions * 100;
 
 const contentContainer = document.getElementById("quiz_content_container");
+let counter_check = 0;
+
+
 
 const xValues = ["Richtige Antworten", "Falsche Antworten"];
 const yValues = [correctPercentage, 100-correctPercentage];
@@ -40,7 +43,8 @@ new Chart(ctx, {
 });
 
 function showResult()
-{
+{    
+
     switch(true)
     {
         case correctPercentage < 25:
@@ -67,6 +71,7 @@ function showResult()
         <span class="blue"><b>✅ Richtige Antworten:</b>  ${amountCorrectAnswers}</span>
         <span class="blue"><b>❌ Falsche Antworten:</b>  ${amountFalseAnswers}</span>
         <button id="see_questions">Meine Antworten</button>
+        <button id="save_to_leaderboard">Zum Leaderboard hinzufügen</button>
         </div>
         `;
 
@@ -80,11 +85,28 @@ function showResult()
             seeQuestionsButton.disabled = true;
         });
 
+        const save_to_leaderboard = document.getElementById("save_to_leaderboard");
+        
+        save_to_leaderboard.addEventListener("click", function()
+        {
+            console.log("Zum Leaderboard hinzugefügt");
+
+            let player_name = localStorage.getItem("player_name");
+            
+            let list = JSON.parse(localStorage.getItem("leaderboard_list_new")) || [];    
+            
+            list.push({name: player_name, score: correctPercentage});
+            
+            localStorage.setItem("leaderboard_list_new", JSON.stringify(list));
+        
+        });
 }
 
 
+
 function showContent()
-{    
+{   
+    
 
     let counter = 0;
     

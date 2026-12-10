@@ -18,6 +18,6 @@ const personalMessagesGerman =
     },
     {
         score: "excellent",
-        message: "Wenn ich es nicht besser wüsste, würde ich denken, dass Kirby selbst diese Quiz geamcht hat."
+        message: "Wenn ich es nicht besser wüsste, würde ich denken, dass Kirby selbst dieses Quiz gemacht hat."
     }
 ]
