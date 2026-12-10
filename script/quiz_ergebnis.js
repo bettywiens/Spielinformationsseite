@@ -7,6 +7,7 @@ const numberQuestions = localStorage.getItem("numberQuestions");
 const amountFalseAnswers = numberQuestions - amountCorrectAnswers;
 const correctPercentage = amountCorrectAnswers / numberQuestions * 100;
 
+const quiz_content_container = document.getElementById("quiz_content_container");
 const contentContainer = document.getElementById("quiz_content_container");
 let counter_check = 0;
 
@@ -18,6 +19,9 @@ const barColors = [
   "pink",
   "lightgreen"
 ];
+
+quiz_content_container.style.display = "none";
+
 
 const ctx = document.getElementById('myChart');
 
@@ -81,8 +85,18 @@ function showResult()
         
         seeQuestionsButton.addEventListener("click", function()
         {
-            showContent();
-            seeQuestionsButton.disabled = true;
+
+            if (quiz_content_container.style.display == "none")
+            {
+                console.log("sollte öffnen");
+                quiz_content_container.style.display = "block";
+            }
+            else if (quiz_content_container.style.display == "block")
+            {
+                console.log("sollte schließen");
+                quiz_content_container.style.display = "none";
+            }
+            // seeQuestionsButton.disabled = true;
         });
 
         const save_to_leaderboard = document.getElementById("save_to_leaderboard");
@@ -104,9 +118,9 @@ function showResult()
 
 
 
+
 function showContent()
 {   
-    
 
     let counter = 0;
     
@@ -204,8 +218,11 @@ function showContent()
         explanation_container.append(reaction_image);    
         
         counter++;
+
+        
     }
 }
 
 
 showResult();
+showContent();
