@@ -37,8 +37,9 @@ a
 
 body
 {
-    background-image: url("/images/kirby/menu/backgrounds/Whimsical\ Sky\ Meadow\ Adventure.png");
+    background-image: url("/images/kirby/menu/backgrounds/Whimsical\ Sky\ Meadow\ Adventure\ copy.png");
     background-size: cover;
+    background-attachment: fixed;
     position: relative;
     height: 100%;
     margin: 0;
