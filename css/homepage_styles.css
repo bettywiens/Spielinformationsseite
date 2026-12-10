@@ -7,6 +7,7 @@
     --lighter-pink:#ffd4e8;
     --border-pink: rgb(212, 55, 82);
     --border-pink-opaque: rgba(212, 55, 81, 0.514);
+    --dark-pink: rgb(165, 14, 84);
     --lighter-blue: rgb(230, 246, 255);
     --light-blue: rgb(205, 237, 255);
     --sky-blue: #72CCFC;
@@ -31,6 +32,7 @@ hr
 a
 {
     text-decoration: none;
+    color: black;
 }
 
 body
@@ -38,6 +40,7 @@ body
     background-image: url("/images/kirby/menu/backgrounds/Whimsical\ Sky\ Meadow\ Adventure.png");
     background-size: cover;
     position: relative;
+    height: 100%;
     margin: 0;
     /* height: 100vh; */
     font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
@@ -61,11 +64,13 @@ body
     z-index: 3;
     position: absolute;
     visibility: hidden;
+    box-sizing: border-box;
 
     padding: 25px 25px 0 25px;
-    width:15.8vw;
-    height: 99.2%;
-    /* min-height:98%; */
+    width:21vw;
+    height: 100%;
+    overflow-y: hidden;
+        /* min-height:98%; */
 
     color: black;
     font-size: 1.3rem;
@@ -162,7 +167,9 @@ main
     /* background-image: url("/images/kirby/menu/backgrounds/Whimsical\ Sky\ Meadow\ Adventure.png"); */
     /* background-size: cover; */
     display: flex;
-    justify-content: center;
+    justify-content: center;    
+    width: 100%;
+    
     /* height: 3000px; */
     /* height: fit-content; */
 
@@ -182,6 +189,7 @@ main
         padding: 25px;
         justify-content: center;
         gap: 5vh;
+        margin-bottom: 70px;
                 
         
         .type_container
@@ -601,7 +609,7 @@ main
                     #see_questions
                     {
                         min-height: 40px;
-                        width: 50%;
+                        width: 60%;
 
                         padding: 10px;
                         margin-top: 1rem;
@@ -630,7 +638,7 @@ main
                     #save_to_leaderboard
                     {
                         min-height: 40px;
-                        width: 50%;
+                        width: 80%;
 
                         padding: 10px;
 
@@ -790,6 +798,10 @@ main
         {
             display: grid;
             grid-template-columns: 0.7fr 0.3fr;
+            justify-self: center;
+            padding: 5vh;
+            width: 95%;
+            gap: 3rem;
 
             .quiz_start_container
             {
@@ -798,15 +810,25 @@ main
                 border-radius: 15px;
                 box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
                 /* height: 55vh; */
-                width: 80%;
-                justify-self: center;
+                width: 100%;
+                /* justify-self: center; */
                 height: 100%;
+                
+                
+
+                #quiz_start_header
+                {
+                    background-color: var(--light-pink-opaque);
+                    
+                    padding: 10px;
+                    border-radius: 15px 15px 0 0;
+
+                }
 
                 h1
                 {
                     justify-self: center;
-                    color: var(--dark-blue);
-                    
+                    color: var(--dark-blue);                                                            
                 }
 
                 input
@@ -864,7 +886,7 @@ main
                     grid-template-rows: 0.6fr 0.4fr;
                     height: fit-content;
                     border-radius: 0 0 15px 15px;
-                    background-color: var(--light-pink-opaque);
+                    /* background-color: var(--light-pink-opaque); */
                     border-top: 1px solid var(--border-pink);
                     width: 100%;                    
 
@@ -872,6 +894,7 @@ main
                     {
                         text-align: center;
                         padding: 2.5rem 0 3rem 0;
+                        padding: 1rem;
                         /* margin-top: 7%; */
                         
                     }
@@ -883,6 +906,7 @@ main
                 background-color: var(--lighter-blue);
                 display: grid;
                 grid-template-rows: 0.1fr 0.9fr;
+                width: 100%;
 
                 border: 1px solid var(--border-blue);
                 border-radius: 15px;
@@ -895,6 +919,7 @@ main
                     /* padding: 0.5rem; */
                     width: 100%;
                     background-color: var(--light-pink-opaque);
+                    border-radius: 15px 15px 0 0;
                     /* box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19); */
                     color: var(--border-pink);
                     font-weight: bold;
@@ -921,8 +946,8 @@ main
                         padding: 0.2rem 0;
                         height: 100%;
                         width: 100%;
-                        text-align: center;                        
-                        border-left: 1px soli1px solid var(--border-blue);
+                        text-align: center;  
+                        border-right: 1px solid solid var(--border-blue);
                     }
 
                     .leaderboard_items
@@ -993,7 +1018,7 @@ main
 
         margin: 0 0 10vh 0;
         width:20%;
-        min-width: 200px; /* Wenn nicht mehr genug Platz ist soll die Karte nach unten springen*/
+        min-width: 230px; /* Wenn nicht mehr genug Platz ist soll die Karte nach unten springen*/
         height: 50vh;
         
 
@@ -1034,20 +1059,76 @@ main
         text-align: center;
         color: var(--dark-blue);
     }
-}
 
-
-footer
-{     
-      
-    .footer_container
+    #character_menu_button
     {
-        background-image: linear-gradient(var(--pink), var(--light-pink), var(--pink));
-        /* border-bottom: 1px solid var(--border-blue); */
-        display: flex;
-        justify-content: center;        
-        height: 10vh;
-        margin-bottom: 0;
+        
+        display: block;
+        color: var(--dark-blue);
+        height: 20px;
+        padding: 10px 20px 20px 20px;
+        /* margin: 0 50px; */
+        background-color: var(--lighter-blue);
+        position: absolute;
+        justify-self: end;
+        text-align: center;
+        right: 10px;
+        border-radius: 0 0 15px 15px;
+        border: 0 1px 1px 1px solid var(--border-blue);        
+        box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+
+        &:hover
+        {
+            color: var(--border-pink);
+        }
+    }
+
+    #character_menu
+    {
+        /* display: none; */
+        
+        font-size: 1.2rem;
+        position: absolute;
+        right: 0;
+        background-color: var(--lighter-blue);
+        
+        border-radius: 0 0 0 15px;        
+        border: 0 0 2px solid var(--border-blue);        
+        box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+
+        .menu_title
+        {
+            padding: 10px 0 ;
+            color: var(--dark-pink);
+            font-weight: bold;
+            border-bottom: 2px solid var(--border-pink-opaque);
+        }
+        
+        #character_menu_close
+        {
+            padding: 1.3rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        a
+        {
+            padding: 10px;
+
+            &:hover
+            {
+                color: var(--pink);
+            }
+        }
+
+        #menu_content_background
+        {
+            padding: 1rem 2rem 2rem 2rem;
+            width:100%;
+            background-color: var(--light-pink-opaque);
+            border-radius: 0 0 0 15px;;
+        }
     }
 }
 
@@ -1116,6 +1197,40 @@ footer
     color: white;
     background-color: var(--sky-blue);
 }
+
+footer
+{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--light-pink);
+    text-align: center;
+    padding-top: 3vh;
+    height: 6vh;
+    font-weight:bold;
+    color: var(--dark-blue);
+    background-image: linear-gradient(var(--pink), var(--light-pink), var(--pink));
+    /* margin-top: 50px; */
+
+    a
+    {
+        color: var(--border-pink);
+
+        &:hover
+        {
+            color: var(--lighter-pink)
+        }
+    }
+}
+
+#blue
+{
+    border: none;
+    border-top: 1px solid var(--dark-blue);
+    margin-bottom: 20px;
+}
+
 
 
 

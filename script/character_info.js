@@ -8,7 +8,8 @@ const character_info_german =
         skills: "Aufsaugen",
         first_appear: "Kirby's Dreamland",
         last_appear: "Kirby's Return to Dream Land Deluxe",
-        image_path: "/images/kirby/characters/kirby.png"
+        image_path: "/images/kirby/characters/kirby.png",
+        page_link: "/html/character_pages/playable/kirby.html",
 
     },
     {
@@ -19,7 +20,8 @@ const character_info_german =
         skills: "Putzfimmel",
         first_appear: "Kirby's Dreamland",
         last_appear: "Kirby's Return to Dream Land Deluxe",
-        image_path: "/images/kirby/characters/common_enemy/Broomhatter2.png"
+        image_path: "/images/kirby/characters/common_enemy/Broomhatter2.png",
+        page_link: "/html/character_pages/common_enemy/broomhatter.html",
     },
     {
         type: "common_enemy",
@@ -29,7 +31,8 @@ const character_info_german =
         skills: "Inferno",
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby und das vergessene Land",
-        image_path: "/images/kirby/characters/common_enemy/KA_Bomber.png"
+        image_path: "/images/kirby/characters/common_enemy/KA_Bomber.png",
+        page_link: "/html/character_pages/common_enemy/bomber.html",
     },
     {
         type: "common_enemy",
@@ -39,7 +42,8 @@ const character_info_german =
         skills: "Keine 😔",
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby's Fun Pak",
-        image_path: "/images/kirby/characters/common_enemy/KA_Bounder.png"
+        image_path: "/images/kirby/characters/common_enemy/KA_Bounder.png",
+        page_link: "/html/character_pages/common_enemy/bounder.html",
     },
     {
         type: "common_enemy",
@@ -49,7 +53,8 @@ const character_info_german =
         skills: "Ball",
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby: Schatten bedrohen Traumland",
-        image_path: "/images/kirby/characters/common_enemy/KA_Bubbles.png"
+        image_path: "/images/kirby/characters/common_enemy/KA_Bubbles.png",
+        page_link: "/html/character_pages/common_enemy/bubbles.html",
     },
     {
         type: "common_enemy",
@@ -59,7 +64,8 @@ const character_info_german =
         skills:"Eis, Frost (je nach Spiel unterschiedlich)",
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby Triple Deluxe",
-        image_path: "/images/kirby/characters/common_enemy/KA_Chilly.png"
+        image_path: "/images/kirby/characters/common_enemy/KA_Chilly.png",
+        page_link: "/html/character_pages/common_enemy/chilly.html",
     },
     {
         type: "common_enemy",
@@ -69,7 +75,8 @@ const character_info_german =
         skills: "Licht",
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby: Schatten bedrohen Traumland",
-        image_path: "/images/kirby/characters/common_enemy/KA_Cool_Spook.png"
+        image_path: "/images/kirby/characters/common_enemy/KA_Cool_Spook.png",
+        page_link: "/html/character_pages/common_enemy/cool_spook.html",
     },
     {
         type: "common_enemy",
@@ -79,7 +86,8 @@ const character_info_german =
         skills: "Plasma",
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby's Return to Dream Land Deluxe",
-        image_path: "/images/kirby/characters/common_enemy/KA_Sparky.png"
+        image_path: "/images/kirby/characters/common_enemy/KA_Sparky.png",
+        page_link: "/html/character_pages/common_enemy/sparky.html",
     },
     {
         type: "boss",
@@ -90,6 +98,7 @@ const character_info_german =
         first_appear: "Kirby's Adventure",
         last_appear: "Kirby Mass Attack",
         image_path: "/images/kirby/characters/normal_boss/KA_Ax_Knight.png",
+        page_link: "/html/character_pages/boss/knight.html",
     },
     {
         type: "boss",
@@ -100,6 +109,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Triple Deluxe",
         image_path:"/images/kirby/characters/normal_boss/KA_Bonkers.png",
+        page_link: "/html/character_pages/boss/bonkers.html",
     },
     {
         type: "boss",
@@ -110,6 +120,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Bugzzy.png",
+        page_link: "/html/character_pages/boss/bugzzy.html",
     },
     {
         type: "boss",
@@ -120,6 +131,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Fire_Lion.png",
+        page_link: "/html/character_pages/boss/fire_lion.html",
     },
     {
         type: "boss",
@@ -130,6 +142,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Triple Deluxe",
         image_path:"/images/kirby/characters/normal_boss/KA_Grand_Wheelie.png",
+        page_link: "/html/character_pages/boss/grand_wheelie.html",
     },
     {
         type: "boss",
@@ -140,6 +153,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Javelin_Knight.png",
+        page_link: "/html/character_pages/boss/javelin_knight.html",
     },
     {
         type: "boss",
@@ -150,6 +164,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Mace_Knight.png",
+        page_link: "/html/character_pages/boss/mace_knight.html",
     },
     {
         type: "boss",
@@ -160,6 +175,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Triple Deluxe",
         image_path:"/images/kirby/characters/normal_boss/KA_Mr._Frosty.png",
+        page_link: "/html/character_pages/boss/mr.frosty.html",
     },
     {
         type: "boss",
@@ -170,6 +186,7 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Mr._Tick_Tock.png",
+        page_link: "/html/character_pages/boss/mr.tick.tock.html",
     },
     {
         type: "boss",
@@ -180,6 +197,7 @@ const character_info_german =
         first_appear:"Kirby's Dream Land",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Poppy_Bros._Sr.png",
+        page_link: "/html/character_pages/boss/poppy_bros.html",
     },
     {
         type: "boss",
@@ -190,16 +208,18 @@ const character_info_german =
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby's Adventure",
         image_path:"/images/kirby/characters/normal_boss/KA_Rolling_Turtle.png",
+        page_link: "/html/character_pages/boss/rolling_turtle.html",
     },
     {
         type: "boss",
         name: "Trident-Knight",
         description:
-        "<b>Trident-Knight</b> ist ein Gegner aus der Kirby-Reihe und hatte hier seinen ersten Auftritt in Kirby's Adventure. Er gehört zusammen mit Javelin-Knight, Lord Beilchen und Mace-Knight zu den Meta-Knights und taucht für gewöhnlich gemeinsam mit diesen als Zwischengegner auf. Er dient somit Meta-Knight und ist außerdem ein Mitglied der Crew der Halberd. Er gibt Kirby keine Fähigkeit.<br><br>Trident-Knight taucht erstmals in Kirby's Adventure auf und kommt auch in dessen Remake wieder vor. Hier stellt er zusammen mit Javelin-Knight, Lord Beilchen und Mace-Knight einen häufigen Zwischengegner dar. Meta-Knight wartet stets im Kampfraum auf Kirby und gibt Trident-Knight und den anderen Meta-Knights den Befehl zum Angriff. Trident-Knight greift mit einem elektrisch geladenem Dreizack an. Dabei steht er an der Kante einer Plattform und wirft den Dreizack in Kirbys Richtung. Dieser Gegner lässt sich auf jede Art besiegen, verleiht Kirby jedoch keine Fähigkeit.",
+        "<b>Trident-Knight</b> ist ein Gegner aus der Kirby-Reihe und hatte hier seinen ersten Auftritt in Kirby's Adventure. Er gehört zusammen mit <a href='/html/character_pages/boss/javelin_knight.html'>Javelin-Knight</a>, <a href='/html/character_pages/boss/knight.html'>Lord Beilchen</a> und <a href='/html/character_pages/boss/mace_knight.html'>Mace-Knight</a> zu den Meta-Knights und taucht für gewöhnlich gemeinsam mit diesen als Zwischengegner auf. Er dient somit Meta-Knight und ist außerdem ein Mitglied der Crew der Halberd. Er gibt <a href='/html/character_pages/playable/kirby.html'>Kirby</a> keine Fähigkeit.<br><br>Trident-Knight taucht erstmals in Kirby's Adventure auf und kommt auch in dessen Remake wieder vor. Hier stellt er zusammen mit <a href='/html/character_pages/boss/javelin_knight.html'>Javelin-Knight</a>, <a href='/html/character_pages/boss/knight.html'>Lord Beilchen</a> und <a href='/html/character_pages/boss/mace_knight.html'>Mace-Knight</a> einen häufigen Zwischengegner dar. Meta-Knight wartet stets im Kampfraum auf <a href='/html/character_pages/playable/kirby.html'>Kirby</a> und gibt Trident-Knight und den anderen Meta-Knights den Befehl zum Angriff. Trident-Knight greift mit einem elektrisch geladenem Dreizack an. Dabei steht er an der Kante einer Plattform und wirft den Dreizack in Kirbys Richtung. Dieser Gegner lässt sich auf jede Art besiegen, verleiht <a href='/html/character_pages/playable/kirby.html'>Kirby</a> jedoch keine Fähigkeit.",
         skills: "Keine 😔",
         first_appear:"Kirby's Adventure",
         last_appear:"Kirby Super Star Ultra",
         image_path:"/images/kirby/characters/normal_boss/KA_Trident_Knight.png",
+        page_link: "/html/character_pages/boss/trident_knight.html",
     }
 
 

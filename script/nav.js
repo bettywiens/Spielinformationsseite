@@ -2,8 +2,7 @@ const sidemenu_container = document.getElementById("sidemenu");
 const nav_container = document.getElementById("navigation");
 
 function showSideMenu()
-{
-    console.log("Bin hier");
+{    
     sidemenu_container.innerHTML = 
     `<img id="close_sidemenu" src="/images/kirby/menu/kreuz.png">
         <div class="sidemenu_title">
