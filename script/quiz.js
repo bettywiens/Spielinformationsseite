@@ -13,6 +13,7 @@ let rating_string;
 
 
 
+
 const explanationContainer = document.getElementById("explanation");
 const questionElement = document.getElementById("question");
 const answerElement = document.getElementById("answers");
@@ -25,6 +26,11 @@ const personal_message = document.getElementById("personal_message");
 
 const rating = document.getElementById("rating");
 
+const answersList = [];
+const answersChosenList = [];
+let currentQuestionString = "";
+let chosenAnswer = "";
+let counter = 0;
 
 
 
@@ -33,6 +39,7 @@ backButton = document.getElementById("back_button");
 
 function showQuestion()
 {
+    counter = 0;
     answerChosen = null;
     isExplantion = false;
 
@@ -66,7 +73,7 @@ function showQuestion()
     {
         const button = document.createElement("button");
 
-        button.innerHTML = answer;
+        button.innerHTML = answer;        
 
         button.classList.add("answer-button") // Klasse für Buttons hinzufügen
 
@@ -114,14 +121,14 @@ function showQuestion()
         checkAnswer(); // TO DO
     });    
 
-    if (checkedQuestions[currentQuestionIndex] == true)
-    {
-        checkAnswer();
-    }
+    // if (checkedQuestions[currentQuestionIndex] == true)
+    // {
+    //     checkAnswer();
+    // }
 }
 
 function checkAnswer()
-{
+{        
 
     const currentQuestion = quizfragenGerman[currentQuestionIndex];
 
@@ -144,14 +151,39 @@ function checkAnswer()
     {
         answerButtons[answerChosen].classList.add("correct");
         rating_string = "Richtig: ";
-        correctAnswers++;
+        if (counter == 0)
+        {
+            answersList.push({
+                question: quizfragenGerman[currentQuestionIndex].question, 
+                answer:quizfragenGerman[currentQuestionIndex].answer[answerChosen],
+                correct_answer: quizfragenGerman[currentQuestionIndex].answer[quizfragenGerman[currentQuestionIndex].correctAnswer],
+                judge:"richtig"
+            });
+            answersChosenList.push(answerChosen);
+            counter++;
+            console.log("Index " + answerChosen);
+        }
+        
     }
     else
     {
         answerButtons[answerChosen].classList.add("false");
         answerButtons[currentQuestion.correctAnswer].classList.add("correct");
-        rating_string = "Falsch: ";
-        falseAnswers++;
+        rating_string = "Falsch: ";    
+        if (counter == 0)
+        {
+
+            answersList.push({
+                question: quizfragenGerman[currentQuestionIndex].question, 
+                answer:quizfragenGerman[currentQuestionIndex].answer[answerChosen],
+                correct_answer: quizfragenGerman[currentQuestionIndex].answer[quizfragenGerman[currentQuestionIndex].correctAnswer],
+                judge:"richtig"
+            });
+            answersChosenList.push(answerChosen);
+            counter++;
+            console.log("Index " + answerChosen);
+        }    
+            // falseAnswers++;
     }
 
     isExplantion = true;
@@ -169,9 +201,17 @@ function checkAnswer()
     explanationContainer.innerHTML = `
     <b>💡 ${rating_string}</b> ${currentQuestion.explanation}
     `;
+
+    console.log("\n");
+    console.log(answersList.length);
+    // console.log(quizfragenGerman[currentQuestionIndex].answer[answerChosen]);
+    // console.log("\n");
+    // console.log("Frage: " + answersList[currentQuestionIndex].question + "\nDeine Antwort: " + answersList[currentQuestionIndex].answer);
+    // console.log("Richtige Antwort: " + answersList[currentQuestionIndex].correct_answer + "\nWar " + answersList[currentQuestionIndex].judge);
+    //console.log(currentQuestionIndex);
 }
 
-showQuestion();
+
 
 continueButton.addEventListener("click", function() 
 {
@@ -193,7 +233,12 @@ continueButton.addEventListener("click", function()
     else
     {
         localStorage.setItem("correctAnswers", correctAnswers);
+        localStorage.setItem("falseAnswers", falseAnswers)
         localStorage.setItem("numberQuestions", quizfragenGerman.length);
+
+        // localStorage.setItem("answersList", JSON.stringify(asnwersList));
+        localStorage.setItem("answersChosenList", JSON.stringify(answersChosenList));
+        
 
         window.location.href = "/html/quiz_ergebnis.html";
         // Hier muss noch was fürs Ergebnis hin
@@ -219,9 +264,7 @@ backButton.addEventListener("click", function()
     }
 });
 
-function showResult()
-{
 
-}
 
-showResult();
+showQuestion();
+

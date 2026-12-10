@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/css/homepage_styles.css">
 
 </head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
 <body>
     <div id="filter">
     </div>
@@ -18,10 +19,21 @@
     <main>
         <div class="content_strip">
             <div class="quiz_result_container">
-                <h1 id="result_header">Dein Ergebnis:</h1>
-                <div id="personal_message"></div>
-                <div id="score"></div>
-                <button id="see_questions">Meine Antworten</button>
+                <div class="pink_background">
+                    <h1 id="result_header">⭐ Dein Ergebnis:</h1>
+                    <div id="personal_message"></div>
+                </div>
+                <div class="pink_background_basic">                    
+                    <div class="quiz_data">
+                        <canvas id="myChart" style="width: 100%; max-width: 250px; height: 100%; max-height: 200px;"></canvas>
+                        <div id="score"></div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div id="quiz_content_container" class="quiz_content_container"">
+                
             </div>
         </div>
     </main>
@@ -35,6 +47,8 @@
     <script src="/script/nav.js"></script>
     <script src="/script/homepage.js"></script>
     <script src="/script/quiz_fragen.js"></script>
+    <script src="/script/personal_messages.js"></script>
     <script src="/script/quiz.js"></script>
+    <script src="/script/quiz_ergebnis.js"></script>
 </body>
 </html>

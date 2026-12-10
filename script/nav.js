@@ -19,7 +19,7 @@ function showSideMenu()
         <a href="/html/welten.html" class="sidemenu_element">
             🌎 Welten
         </a>
-        <a href="/html/quiz.html" class="sidemenu_element">
+        <a href="/html/quiz_start.html" class="sidemenu_element">
             ❓ Quiz
         </a>
         <a href="/html/ueberDasSpiel.html" class="sidemenu_element" id="link">
