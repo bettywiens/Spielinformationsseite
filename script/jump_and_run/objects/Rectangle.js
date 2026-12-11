@@ -1,4 +1,4 @@
-import { context } from "../canvas";
+import { context } from "/script/jump_and_run/canvas.js";
 
 export class Rectangle
 {
@@ -52,5 +52,22 @@ export class Rectangle
     setBottom()
     {
         this.position[1] = value - this.size[1];
+    }
+
+    draw()
+    {
+        context.fillStyle = this.color;
+        context.fillRect(this.position[0], this.position[1], this.size[0], this.size[1]);
+    }
+
+    overlapsWith(object)
+    {
+        if (this === object) return false;
+        return (
+            this.left <= object.right &&
+            this.right >= object.left &&
+            this.bottom >= object.top &&
+            this.top <= object.bottom
+        );
     }
 }
