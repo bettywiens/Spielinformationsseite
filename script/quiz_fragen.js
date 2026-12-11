@@ -120,3 +120,5 @@ const quizfragenGerman =
         explanation: "Laut Nintendo gibt es kein festes, offizielles Alter für <a href='/html/character_pages/playable/kirby.html'>Kirby</a>. Nach Betrachtungsweise schwankt die Antwort zwischen einem Kleinkind und mehreren hundert oder tausend Jahren."
     }
 ]
+
+// scores nach höhe sortieren

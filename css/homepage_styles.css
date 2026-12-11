@@ -820,6 +820,7 @@ main
             {
                 background-color: var(--lighter-blue);
                 border: 1px solid var(--border-blue);
+                max-height: 50vh;
                 border-radius: 15px;
                 box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
                 /* height: 55vh; */
@@ -831,7 +832,7 @@ main
 
                 #quiz_start_header
                 {
-                    background-color: var(--light-pink-opaque);
+                    background-color: var(--lighter-pink);
                     
                     padding: 10px;
                     border-radius: 15px 15px 0 0;
@@ -917,21 +918,27 @@ main
             .leaderboard
             {
                 background-color: var(--lighter-blue);
+                position: relative;
                 display: grid;
-                grid-template-rows: 0.1fr 0.9fr;
+                grid-template-rows: 0.1fr 1fr;
                 width: 100%;
+                max-height: 70vh;
+                overflow-y: scroll;
 
                 border: 1px solid var(--border-blue);
                 border-radius: 15px;
                 box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19);
+                box-sizing: border-box;
 
                 #leaderboard_title
                 {
+                    position: sticky;
+                    top:0;
                     text-justify: center;
                     text-align: center;
                     /* padding: 0.5rem; */
                     width: 100%;
-                    background-color: var(--light-pink-opaque);
+                    background-color: var(--lighter-pink);
                     border-radius: 15px 15px 0 0;
                     /* box-shadow: 0 4px 8px 0 rgba(2, 0, 131, 0.2), 0 6px 20px 0 rgba(20, 0, 131, 0.19); */
                     color: var(--border-pink);
@@ -941,26 +948,30 @@ main
 
                 #leaderboard_content
                 {
+                    /* position: absolute; */
+                    
                     display: grid;
                     grid-template-columns: 0.5fr 0.5fr;
-                    height: 109.5%;
+                    /* height: 100%; */
 
                     #leaderboard_names
                     {
-                        height: 100%;
+                        /* height: 100%; */
                         text-align: center;
                         width: 100%;       
                         padding: 0.2rem 0;                 
                         border-right: 1px solid grey;
+                        overflow-y: hidden;
+                        
                     }
 
                     #leaderboard_scores
                     {
                         padding: 0.2rem 0;
-                        height: 100%;
+                        /* height: 100%; */
                         width: 100%;
                         text-align: center;  
-                        border-right: 1px solid solid var(--border-blue);
+                        border-right: 1px solid solid var(--border-blue);                        
                     }
 
                     .leaderboard_items

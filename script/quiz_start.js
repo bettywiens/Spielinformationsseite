@@ -10,10 +10,15 @@ quiz_starten_button.addEventListener("click", function()
 });
 
 
-
+// localStorage.clear();
 function getUserInput()
 {
-    let userInput = document.getElementById("name").value;    
+    let userInput = document.getElementById("name").value;  
+
+    if (userInput == "")
+    {
+        userInput = "player";
+    }
 
     window.location.href = "/html/quiz.html";
 
@@ -25,9 +30,10 @@ function fillLeaderboard()
     let counter = 1;
     let list = localStorage.getItem("leaderboard_list_new");
     let loaded_list = list ? JSON.parse(list) : [];
-    
+    let sorted_list = loaded_list.sort((a, b) => b.score - a.score); // score sortieren
 
-    for (let items of loaded_list)
+
+    for (let items of sorted_list)
     {
         const new_name = document.createElement("div");
         new_name.textContent = items.name;
