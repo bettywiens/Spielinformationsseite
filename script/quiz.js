@@ -1,18 +1,18 @@
-let currentQuestionIndex = 0;
-let answerChosen = null;
 let chosenAnswers = [];
 let checkedQuestions = [];
+let currentQuestionIndex = 0;
 let correctAnswers = 0;
 let falseAnswers = 0;
-
+let counter = 0;
+let currentQuestionString = "";
+let chosenAnswer = "";
+let answerChosen = null;
 let isExplantion = false;
 let answerButton;
 let continueButton;
 let backButton;
 let rating_string;
-
-
-
+let alerted = false;
 
 const explanationContainer = document.getElementById("explanation");
 const questionElement = document.getElementById("question");
@@ -20,23 +20,17 @@ const answerElement = document.getElementById("answers");
 const questionCounter = document.getElementById("question_counter");
 const progressContainer = document.getElementById("progess_bar");
 const progressElement = document.getElementById("progress_content");
-
 const ergebnis_container = document.getElementById("quiz_result_container");
 const personal_message = document.getElementById("personal_message");
-
 const rating = document.getElementById("rating");
-
 const answersList = [];
 const answersChosenList = [];
-let currentQuestionString = "";
-let chosenAnswer = "";
-let counter = 0;
-
-
 
 continueButton = document.getElementById("continue_button");
 backButton = document.getElementById("back_button");
 
+
+// Zeichnet die Frage und jeweiligen Antwortmöglichkeiten:
 function showQuestion()
 {
     console.log(localStorage.getItem("player_name"));
@@ -116,25 +110,34 @@ function showQuestion()
     {
         if (answerChosen == null)
         {
-            alert("Bitte wähle zuerst eine Antwort aus.");
-            return;
+            if (!alerted)
+            {
+                alert("Bitte wähle zuerst eine Antwort aus.");
+                alerted = true;
+            }
+            // return;
+        } 
+        else
+        {
+            checkAnswer(); // TO DO
         }
 
-        checkAnswer(); // TO DO
-    });    
 
-    // if (checkedQuestions[currentQuestionIndex] == true)
-    // {
-    //     checkAnswer();
-    // }
+    });  
+    
+    if (checkedQuestions[currentQuestionIndex] == true)
+    {
+        checkAnswer();
+    }
+
 }
 
+// Überprüft die Auswahl des Benutzers und bewertet diese:
 function checkAnswer()
 {        
 
     const currentQuestion = quizfragenGerman[currentQuestionIndex];
 
-    // Wenn 
     const wasChecked = checkedQuestions[currentQuestionIndex] == true;
 
     if (!wasChecked && answerChosen == currentQuestion.correctAnswer)
@@ -155,6 +158,7 @@ function checkAnswer()
         rating_string = "Richtig: ";
         if (counter == 0)
         {
+            answerButtons[answerChosen].prepend("✅ ");
             answersList.push({
                 question: quizfragenGerman[currentQuestionIndex].question, 
                 answer:quizfragenGerman[currentQuestionIndex].answer[answerChosen],
@@ -174,12 +178,13 @@ function checkAnswer()
         rating_string = "Falsch: ";    
         if (counter == 0)
         {
-
+            answerButtons[currentQuestion.correctAnswer].prepend("👉 ");
+            answerButtons[answerChosen].prepend("❌ ");
             answersList.push({
                 question: quizfragenGerman[currentQuestionIndex].question, 
                 answer:quizfragenGerman[currentQuestionIndex].answer[answerChosen],
                 correct_answer: quizfragenGerman[currentQuestionIndex].answer[quizfragenGerman[currentQuestionIndex].correctAnswer],
-                judge:"richtig"
+                judge:"falsch"
             });
             answersChosenList.push(answerChosen);
             counter++;
@@ -195,6 +200,7 @@ function checkAnswer()
     continueButton.disabled = false;
 
     checkedQuestions[currentQuestionIndex] = true;
+    console.log(checkedQuestions[currentQuestionIndex]);
 
     // Erklärung muss eingefügt werden
     explanationContainer.style.display = "block";
@@ -212,8 +218,6 @@ function checkAnswer()
     // console.log("Richtige Antwort: " + answersList[currentQuestionIndex].correct_answer + "\nWar " + answersList[currentQuestionIndex].judge);
     //console.log(currentQuestionIndex);
 }
-
-
 
 continueButton.addEventListener("click", function() 
 {
@@ -263,10 +267,9 @@ backButton.addEventListener("click", function()
         progressElement.style.width = amount_to_add + "%";
         currentQuestionIndex--;                        
         showQuestion();
+        checkAnswer();
     }
 });
-
-
 
 showQuestion();
 

@@ -1,6 +1,7 @@
 const score = document.getElementById("score");
 const personalMessage = document.getElementById("personal_message");
 let searched_message = "";
+let saved_to_leaderboard = false;
 
 const amountCorrectAnswers = localStorage.getItem("correctAnswers");
 const numberQuestions = localStorage.getItem("numberQuestions");
@@ -48,6 +49,7 @@ new Chart(ctx, {
 
 function showResult()
 {    
+    saved_to_leaderboard = false;
 
     switch(true)
     {
@@ -75,7 +77,7 @@ function showResult()
         <span class="blue"><b>✅ Richtige Antworten:</b>  ${amountCorrectAnswers}</span>
         <span class="blue"><b>❌ Falsche Antworten:</b>  ${amountFalseAnswers}</span>
         <button id="see_questions">Meine Antworten</button>
-        <button id="save_to_leaderboard">Zum Leaderboard hinzufügen</button>
+        <button id="save_to_leaderboard">🏅 Zum Leaderboard hinzufügen</button>
         </div>
         `;
 
@@ -103,15 +105,21 @@ function showResult()
         
         save_to_leaderboard.addEventListener("click", function()
         {
-            console.log("Zum Leaderboard hinzugefügt");
+            if (!saved_to_leaderboard)
+            {
 
-            let player_name = localStorage.getItem("player_name");
-            
-            let list = JSON.parse(localStorage.getItem("leaderboard_list_new")) || [];    
-            
-            list.push({name: player_name, score: correctPercentage});
-            
-            localStorage.setItem("leaderboard_list_new", JSON.stringify(list));
+                console.log("Zum Leaderboard hinzugefügt");
+                
+                let player_name = localStorage.getItem("player_name");
+                
+                let list = JSON.parse(localStorage.getItem("leaderboard_list_new")) || [];    
+                
+                list.push({name: player_name, score: correctPercentage});
+                
+                localStorage.setItem("leaderboard_list_new", JSON.stringify(list));
+
+                saved_to_leaderboard = true;
+            }
         
         });
 }
@@ -170,13 +178,17 @@ function showContent()
             if (answers == correct_answer)
             {
                 current_answer.classList.add("correct"); // light green machen
+                if (!(answer_player == correct_answer))
+                {
+                    current_answer.prepend("👉 ");
+                }
             }
             
             if (answers == answer_player)
             {
                 if (answer_player == correct_answer)
-                {                    
-                    current_answer.prepend("⭐ ");
+                {                                   
+                    current_answer.prepend("✅ ");
                     current_answer.classList.add("correct");
                     player_correct = true;
                     

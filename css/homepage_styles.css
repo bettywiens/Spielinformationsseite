@@ -585,6 +585,7 @@ main
                 #myChart
                 {
                     justify-self: center;
+                    align-self: center;
                     margin: 1rem;
                     /* padding: 0.5rem 0.5rem; */
                     /* border-right: 3px solid var(--dark-blue-opaque); */
@@ -613,7 +614,7 @@ main
                         width: 60%;
 
                         padding: 10px;
-                        margin-top: 1rem;
+                        margin-top: 2.5rem;
 
                         font-size: 1rem;
                         color: var(--dark-blue);
