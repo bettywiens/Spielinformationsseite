@@ -22,6 +22,17 @@
     --true-color: #2CC24F;
 }
 
+/* Hide scrollbar for Chrome, Safari and Opera */
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+* {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
 hr
 {
     border: none;
@@ -1091,8 +1102,13 @@ main
         
         font-size: 1.2rem;
         position: absolute;
+        z-index: 10;
         right: 0;
         background-color: var(--lighter-blue);
+        max-height: 80vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        
         
         border-radius: 0 0 0 15px;        
         border: 0 0 2px solid var(--border-blue);        
@@ -1203,6 +1219,7 @@ main
 footer
 {
     position: absolute;
+    z-index: -1;
     left: 0;
     bottom: 0;
     width: 100%;
