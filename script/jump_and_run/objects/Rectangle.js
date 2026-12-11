@@ -44,12 +44,12 @@ export class Rectangle
         this.position[0] = value - this.size[0];
     }
 
-    setTop()
+    setTop(value)
     {
         this.position[1] = value;
     }
 
-    setBottom()
+    setBottom(value)
     {
         this.position[1] = value - this.size[1];
     }
