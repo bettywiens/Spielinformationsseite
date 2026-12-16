@@ -2,12 +2,12 @@ import { context } from "/script/jump_and_run/canvas.js";
 
 export class Rectangle
 {
-    constructor(options)
+    constructor(options, type)
     {
         this.position = options.position;
         this.size = options.size;
         this.color = options.color;
-        this.type = "Rectangle";
+        this.type = type || "Rectangle";
     }
 
     // Linke x-Position (x1)
@@ -60,14 +60,19 @@ export class Rectangle
         context.fillRect(this.position[0], this.position[1], this.size[0], this.size[1]);
     }
 
-    overlapsWith(object)
+    overlapsWith(object, offset = [0, 0])
     {
         if (this === object) return false;
         return (
-            this.left <= object.right &&
-            this.right >= object.left &&
-            this.bottom >= object.top &&
-            this.top <= object.bottom
+            this.left + offset[0] < object.right &&
+            this.right + offset[0] > object.left &&
+            this.bottom + offset[1] > object.top &&
+            this.top + offset[1] < object.bottom
         );
+    }
+
+    update()
+    {
+        //
     }
 }
