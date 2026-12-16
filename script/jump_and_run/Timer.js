@@ -1,6 +1,6 @@
-class Timer
+export class Timer
 {
-    constructor(deltaTime)
+    constructor(deltaTime = 1000/60)
     {
         this.accumulatedTime = 0;
         this.LastTime = null;
@@ -47,5 +47,3 @@ class Timer
         // woanders definieren
     }
 }
-
-export const timer = new Timer(1000/60);

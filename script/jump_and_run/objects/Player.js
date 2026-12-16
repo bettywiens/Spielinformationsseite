@@ -1,5 +1,8 @@
+import { canvas } from "../canvas.js";
 import { Box } from "./box.js";
-import { camera } from "../Level/Level_1.js";
+import { Goal } from "/script/jump_and_run/objects/Goal.js";
+// import { camera, levelSize } from "/script/jump_and_run/Level/Level.js";
+
 
 export class Player extends Box
 {
@@ -27,7 +30,7 @@ export class Player extends Box
         {
             switch (e.key)
             {                
-                case "ArrowRight": // nach rechts gehen
+                case "ArrowRight": // nach rechts gehen                
                     this.acceleration = this.walkSpeed;
                     break;
                 case "ArrowLeft": // nach links gehen
@@ -58,7 +61,7 @@ export class Player extends Box
         });
     }
 
-    push(box, objects)
+    push(box)
     {
         return {
             toLeft: () =>
@@ -66,15 +69,15 @@ export class Player extends Box
                 if(box.type !== "Box") return false;
                 const distance = box.right - this.left;
                 
-                if (box.canBeMoved([-distance, 0], objects))
+                if (box.canBeMoved([-distance, 0]))
                 {
                     console.log("SCHIEBEN || nach links");
                     box.setRight(this.left);
                     return true;
                 }
 
-                const smallDistance = box.getDistanceToLeftObject(objects);
-                if (box.canBeMoved([-smallDistance, 0], objects))
+                const smallDistance = box.getDistanceToLeftObject();
+                if (box.canBeMoved([-smallDistance, 0]))
                 {
                     console.log("SCHIEBEN || SMALL || nach links");
                     box.setLeft(box.left - smallDistance);
@@ -89,15 +92,15 @@ export class Player extends Box
                 if(box.type !== "Box") return false;
                 const distance = this.right - box.left;
                 
-                if (box.canBeMoved([distance, 0], objects))
+                if (box.canBeMoved([distance, 0]))
                 {
                     console.log("SCHIEBEN || nach rechts");
                     box.setLeft(this.right);
                     return true;
                 }
 
-                const smallDistance = box.getDistanceToRightObject(objects);
-                if (box.canBeMoved([smallDistance, 0], objects))
+                const smallDistance = box.getDistanceToRightObject();
+                if (box.canBeMoved([smallDistance, 0]))
                 {
                     console.log("SCHIEBEN || SMALL || nach rechts");
                     box.setLeft(box.left + smallDistance);
@@ -109,4 +112,11 @@ export class Player extends Box
             }
         };
     }
+
+    checkGoal()
+    {
+        this.level.won = this.level.objectsOfType.Goal.some(goal => 
+            this.overlapsWith(goal));
+    }
+
 }

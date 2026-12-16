@@ -1,5 +1,5 @@
 import { Rectangle } from "/script/jump_and_run/objects/Rectangle.js";
-import { levelSize } from "/script/jump_and_run/Level/Level_1.js";
+
 
 export class Box extends Rectangle
 {
@@ -60,23 +60,30 @@ export class Box extends Rectangle
         }
     }
 
-    update(deltaTime, objects)
+    update(deltaTime)
     {
         this.prePosition = [...this.position]; // Vorherige Position ist Position bevor Physik angewendet wird
 
         this.applyPhysics(deltaTime);
 
-        objects.forEach(obj => {
-            this.collideWith(obj, objects).fromAbove();
-            this.collideWith(obj, objects).fromBelow();
-            this.collideWith(obj, objects).fromLeft();
-            this.collideWith(obj, objects).fromRight();
+        this.level.objects.forEach(obj => {
+            if (obj.type === "Goal") return;
+            this.collideWith(obj).fromAbove();
+            this.collideWith(obj).fromBelow();
+            this.collideWith(obj).fromLeft();
+            this.collideWith(obj).fromRight();
         });
 
-        this.boundToLevel();
+        this.boundToLevel();        
+        this.checkGoal();
     }
 
-    collideWith(obj, objects)
+    checkGoal()
+    {
+        
+    }
+
+    collideWith(obj)
     {
         return {
             fromAbove : () => 
@@ -103,7 +110,7 @@ export class Box extends Rectangle
                 if (this.preRight <= obj.left && this.overlapsWith(obj))
                 {
                     console.log("KOLLISION || links nach rechts");
-                    if (this.push(obj, objects).toRight()) return;
+                    if (this.push(obj).toRight()) return;
                     this.setRight(obj.left); // Die Position der rechten Seite wird zur Position der linken Seite des Objektes mit dem wir kollidieren
                     this.velocity[0] = 0;
                 }
@@ -113,7 +120,7 @@ export class Box extends Rectangle
                 if (this.preLeft >= obj.right && this.overlapsWith(obj))
                 {
                     console.log("KOLLISION || rechts nach links");
-                    if (this.push(obj, objects).toLeft()) return;
+                    if (this.push(obj).toLeft()) return;
                     this.setLeft(obj.right); // Die Position der linken Seite wird zur Position der rechten Seite des Objektes mit dem wir kollidieren
                     this.velocity[0] = 0;
                 }
@@ -123,10 +130,10 @@ export class Box extends Rectangle
 
     boundToLevel()
     {
-        if (this.bottom >= levelSize[1])
+        if (this.bottom >= this.level.size[1])
         {
             this.velocity[1] = 0;
-            this.setBottom(levelSize[1]);
+            this.setBottom(this.level.size[1]);
             this.onGround = true;
         }
 
@@ -135,50 +142,49 @@ export class Box extends Rectangle
             this.setLeft(0);
             this.velocity[0] = 0; // Geschwindigkeit in x Richtung = 0, wenn in x Richtung gegen Wand
         }
-        else if (this.right >= levelSize[0])
+        else if (this.right >= this.level.size[0])
         {
-            this.setRight(levelSize[0]);
+            this.setRight(this.level.size[0]);
             this.velocity[0] = 0;
         }
     }
 
-    canBeMoved(offset, objects)
+    canBeMoved(offset)
     {
         if (this.left + offset[0] < 0 || 
-            this.right + offset[0] > levelSize[0] ||
+            this.right + offset[0] > this.level.size[0] ||
             this.top + offset[1] < 0 ||
-            this.bottom + offset[1] > levelSize[1])
+            this.bottom + offset[1] > this.level.size[1])
         {
             return false;
         }
 
-        return objects
-            .filter(obj => obj.type === "Rectangle" || obj.type === "Box")
+        return [...this.level.objectsOfType.Rectangle, ...this.level.objectsOfType.Box]
             .every(obj => !this.overlapsWith(obj, offset));
     }
 
-    getDistanceToRightObject(objects)
+    getDistanceToRightObject()
     {
-        let distance = levelSize[0] - this.right;
-        objects.filter(obj => obj.type === "Rectangle" || obj.type === "Box")
-        .forEach(obj =>
-        {
-            if (this.right <= obj.left && 
-                this.bottom > obj.top && 
-                this.top < obj.bottom)
+        let distance = this.level.size[0] - this.right;
+        [...this.level.objectsOfType.Rectangle, ...this.level.objectsOfType.Box]
+            .forEach((obj) =>
             {
-                distance = Math.min(distance, obj.left - this.right);
-            }
-        });
+                if (this.right <= obj.left && 
+                    this.bottom > obj.top && 
+                    this.top < obj.bottom)
+                {
+                    distance = Math.min(distance, obj.left - this.right);
+                }
+            });
 
         return distance;
     }
 
-    getDistanceToLeftObject(objects)
+    getDistanceToLeftObject()
     {
         let distance = this.left;
-        objects.filter(obj => obj.type === "Rectangle" || obj.type === "Box")
-        .forEach(obj =>
+        [...this.level.objectsOfType.Rectangle, ...this.level.objectsOfType.Box]
+        .forEach((obj) =>
         {
             if (this.left >= obj.right && 
                 this.bottom > obj.top && 

@@ -1,3 +1,4 @@
+// import { camera } from "/script/jump_and_run/Level/Level.js";
 import { context } from "/script/jump_and_run/canvas.js";
 
 export class Rectangle
@@ -57,7 +58,11 @@ export class Rectangle
     draw()
     {
         context.fillStyle = this.color;
-        context.fillRect(this.position[0], this.position[1], this.size[0], this.size[1]);
+        context.fillRect(
+            this.position[0] - this.level.cameraPosition[0], 
+            this.position[1] - this.level.cameraPosition[1],
+            this.size[0], 
+            this.size[1]);
     }
 
     overlapsWith(object, offset = [0, 0])
