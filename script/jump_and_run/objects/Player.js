@@ -34,7 +34,7 @@ export class Player extends Box
                     this.acceleration = this.walkSpeed;
                     break;
                 case "ArrowLeft": // nach links gehen
-                    this.acceleration -= this.walkSpeed;
+                    this.acceleration = -this.walkSpeed;
                     break;
                 case "ArrowUp": // springen
                     if (this.onGround) // springen nur, wenn wir auf Boden sind, um Doppelsprünge zu vermeiden

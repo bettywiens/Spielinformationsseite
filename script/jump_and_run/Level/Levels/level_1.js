@@ -12,46 +12,52 @@ export const level1 = new Level
         [
             new Player(
             {
-                position: [100, 1000],
+                position: [100, 850],
                 size: [40, 40],
                 color: "red",
             }),
-            new Box(
-            {
-                position: [400, 1000],
-                size: [60, 60],
-                color: "orange",
-            }),
+            // new Box(
+            // {
+            //     position: [400, 1000],
+            //     size: [60, 60],
+            //     color: "orange",
+            // }),
             new Rectangle(
             {
-                position: [500, 600],
-                size: [100, 10],
-                color: "blue"
-            }),
-            new Rectangle(
-            {
-                position: [200, 900],
-                size: [10, 100],
-                color: "blue"
-            }),
-            new Rectangle(
-            {
-                position: [500, 800],
-                size: [500, 10],
+                position: [0, 950],
+                size: [1200, 10],
                 color: "green"
             }),
             new Rectangle(
             {
-                position: [0, 400],
-                size: [500, 10],
+                position: [400, 750],
+                size: [150, 10],
                 color: "green"
             }),
-            new Goal(
+            new Rectangle(
             {
-                position: [700, 600],
-                size: [50, 50],
-                color: "black"
+                position: [750, 650],
+                size: [30, 10],
+                color: "green"
             }),
+            new Rectangle(
+            {
+                position: [450, 500],
+                size: [50, 10],
+                color: "green"
+            }),
+            new Rectangle(
+            {
+                position: [0, 500],
+                size: [250, 10],
+                color: "green"
+            }),
+            // new Goal(
+            // {
+            //     position: [700, 600],
+            //     size: [50, 50],
+            //     color: "black"
+            // }),
         ],
 
 

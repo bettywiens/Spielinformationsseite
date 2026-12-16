@@ -1,5 +1,6 @@
 import { canvas, clearCanvas } from "/script/jump_and_run/canvas.js";
 import { Timer } from "/script/jump_and_run/Timer.js";
+import { writeInfo, hideInfo } from "/script/jump_and_run/info.js";
 
 const STATUS = 
 {
@@ -31,6 +32,7 @@ export class Level
         this.status = STATUS.READY;
         this.won = false;
         this.keyFunctionReference = (e) => this.keyFunction(e);
+        this.game = null;
     }
 
     addControls()
@@ -59,10 +61,11 @@ export class Level
             {
                 this.resume(); // to do
             }
-            else if (e.key === "r" && this.status === STATUS.STARTED)
-            {
-                this.reset(); // to do
-            }
+        }
+        else if (e.key === "r" ) // && this.status === STATUS.STARTEDr
+        {
+            console.log("Pressed r");
+            this.reset(); // to do
         }
     }
 
@@ -114,18 +117,37 @@ export class Level
         this.status = STATUS.PAUSED;
         this.timer.pause();
         this.removeControls();
+        this.game.switchToNextLevel();
     }
 
     start()
     {
         this.player = this.objectsOfType.Player[0];
+        writeInfo(`Level ${this.index}`);
         this.status = STATUS.STARTED;
         this.timer.paused = false;
         this.timer.start();
+        setTimeout(hideInfo, 2000);
     }
 
     pause()
     {
-        
+        this.status = STATUS.PAUSED;
+        this.timer.pause();
+        writeInfo("Pausiert");
+    }
+
+    resume()
+    {
+        this.status = STATUS.STARTED;
+        this.timer.paused = false;
+        this.timer.start();
+        hideInfo();
+    }
+
+    reset()
+    {
+        this.objects.forEach(obj => obj.reset());
+        this.cameraPosition = [...this.originalCameraPosition];
     }
 }

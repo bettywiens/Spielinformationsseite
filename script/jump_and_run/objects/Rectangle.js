@@ -9,6 +9,7 @@ export class Rectangle
         this.size = options.size;
         this.color = options.color;
         this.type = type || "Rectangle";
+        this.originalCameraPosition = [...this.position];
     }
 
     // Linke x-Position (x1)
@@ -79,5 +80,10 @@ export class Rectangle
     update()
     {
         //
+    }
+
+    reset()
+    {
+        this.position = [...this.originalCameraPosition];
     }
 }

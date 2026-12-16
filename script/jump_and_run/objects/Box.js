@@ -10,6 +10,7 @@ export class Box extends Rectangle
         this.gravitation = gravity || 0.005;
         this.friction = friction || 0;
         this.velocity = velocity || [0, 0];
+        this.originalVelocity = [...this.velocity];
         this.acceleration = 0;
         this.onGround = false;
 
@@ -34,6 +35,13 @@ export class Box extends Rectangle
     get preBottom()
     {
         return this.prePosition[1] + this.size[1];
+    }
+
+    reset()
+    {
+        this.position = [...this.originalCameraPosition];
+        this.velocity = [...this.originalVelocity];
+        this.acceleration = 0;
     }
 
     applyPhysics(deltaTime)
@@ -80,7 +88,7 @@ export class Box extends Rectangle
 
     checkGoal()
     {
-        
+
     }
 
     collideWith(obj)

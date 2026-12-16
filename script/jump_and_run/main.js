@@ -1,4 +1,3 @@
-import { level1 } from "/script/jump_and_run/Level/Levels/level_1.js";
+import { game } from "/script/jump_and_run/Game.js";
 
-
-level1.addControls();
+game.start();
