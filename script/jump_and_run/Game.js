@@ -9,11 +9,12 @@ export class Game
     constructor(levelList)
     {
         this.levelList = [];
+
         for (const level of levelList)
         {
             this.levelList.push(level);
-            level.game = this;
-            level.index = this.levelList.length;
+            level.game = this; 
+            level.index = this.levelList.length; // Die Länge der Liste zu dem Zeitpunkt nachdem das Level hinzugefügt wurde
         }
 
         this.currentLevelIndex = 1;
@@ -26,7 +27,7 @@ export class Game
 
     start()
     {
-       if (this.levelList.length === 0) return;
+       if (this.levelList.length === 0) return; // Wenn keine Level in der Liste sind
        this.currentLevel.drawObjects();
        this.currentLevel.addControls();
        levelCount.innerText = "Level " + this.currentLevelIndex;
@@ -49,4 +50,4 @@ export class Game
     }
 }
 
-export const game = new Game([level1, level2]);
+export const game = new Game([level1, level2]); // Spiel mit ersten zwei Leveln wird erstellt

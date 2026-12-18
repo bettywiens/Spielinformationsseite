@@ -14,41 +14,47 @@ export const level2 = new Level
             {
                 position: [100, 1000],
                 size: [40, 40],
-                color: "red",
+                color: "purple",
             }),
             new Box(
             {
-                position: [400, 1000],
+                position: [700, 1000],
                 size: [60, 60],
                 color: "orange",
             }),
             new Rectangle(
             {
-                position: [200, 800],
+                position: [200, 750],
                 size: [100, 10],
-                color: "blue"
-            }),
-            new Rectangle(
-            {
-                position: [300, 100],
-                size: [10, 100],
-                color: "blue"
-            }),
-            new Rectangle(
-            {
-                position: [400, 700],
-                size: [500, 10],
                 color: "green"
             }),
             new Rectangle(
             {
-                position: [100, 300],
-                size: [500, 10],
+                position: [500, 700],
+                size: [400, 10],
+                color: "green"
+            }),
+            new Box(
+            {
+                position: [750, 640],
+                size: [60, 60],
+                color: "orange"
+            }),
+            new Rectangle(
+            {
+                position: [200, 450],
+                size: [200, 10],
+                color: "green"
+            }),
+            new Rectangle(
+            {
+                position: [500, 250],
+                size: [800, 10],
                 color: "green"
             }),
             new Goal(
             {
-                position: [700, 600],
+                position: [1150, 200],
                 size: [50, 50],
                 color: "black"
             }),

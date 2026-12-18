@@ -25,13 +25,13 @@ export class Level
             Goal : []
         };
 
-        this.addObjects(options.objects || []);
+        this.addObjects(options.objects || []); // Entweder werden gegebene Objekte in Liste eingefügt oder sie bleibt leer
         this.player = null;
         this.timer = new Timer();
-        this.timer.update = (deltaTime) => this.update(deltaTime);
+        this.timer.update = deltaTime => this.update(deltaTime); // wir legen die update funktion fest und schreiben diese lokal
         this.status = STATUS.READY;
         this.won = false;
-        this.keyFunctionReference = (e) => this.keyFunction(e);
+        this.keyFunctionReference = e => this.keyFunction(e);
         this.game = null;
     }
 
@@ -47,7 +47,7 @@ export class Level
 
     keyFunction(e)
     {
-        if (e.key === " ")
+        if (e.key === " ") // Pausiert das Spiel, oder startet es wieder, je nach Zustand
         {
             if (this.status === STATUS.READY)
             {
@@ -55,36 +55,36 @@ export class Level
             }
             else if (this.status === STATUS.STARTED)
             {
-                this.pause(); // to do
+                this.pause();
             }
             else if (this.status === STATUS.PAUSED)
             {
-                this.resume(); // to do
+                this.resume(); 
             }
         }
-        else if (e.key === "r" ) // && this.status === STATUS.STARTEDr
+        else if (e.key === "r" ) // Setzt das Level zurück
         {
             console.log("Pressed r");
-            this.reset(); // to do
+            this.reset(); 
         }
     }
 
     addObjects(objects)
     {
-        objects.forEach((obj) => this.addObject(obj));
+        objects.forEach( obj => this.addObject(obj));
     }
 
     addObject(obj)
     {
         const type = obj.type;
-        this.objects.push(obj);
-        this.objectsOfType[type].push(obj);
-        obj.level = this;
+        this.objects.push(obj); // Zu Objekten hinzufügen
+        this.objectsOfType[type].push(obj); // Objekt in TypenListe hinzufügen
+        obj.level = this; 
     }
 
-    update(deltaTime)
+    update(deltaTime) // Jeden Frame (60Hz) werden diese Funktionen ausgeführt
     {
-        clearCanvas();
+        clearCanvas(); // Nur den aktuellen Zustand zeigen
         this.updateObjects(deltaTime);
         this.updateCamera();
         this.drawObjects();
@@ -93,7 +93,7 @@ export class Level
 
     updateObjects(deltaTime)
     {
-        this.objects.forEach((obj) => obj.update(deltaTime));
+        this.objects.forEach( obj => obj.update(deltaTime));
     }
 
     updateCamera()
@@ -108,12 +108,12 @@ export class Level
 
     drawObjects()
     {
-        this.objects.forEach((obj) => obj.draw());
+        this.objects.forEach(obj => obj.draw()); // Durch die Objekte iterieren und dann jedes einzelne zeichnen
     }
 
     checkWin()
     {
-        if (!this.won) return;
+        if (!this.won) return; // Wenn noch nicht gewonnen wurde
         this.status = STATUS.PAUSED;
         this.timer.pause();
         this.removeControls();
@@ -122,14 +122,15 @@ export class Level
 
     start()
     {
-        this.player = this.objectsOfType.Player[0];
+        this.player = this.objectsOfType.Player[0]; // Man geht davon aus, dass es nur einen Spieler gibt
         writeInfo(`Level ${this.index}`);
         this.status = STATUS.STARTED;
         this.timer.paused = false;
         this.timer.start();
-        setTimeout(hideInfo, 2000);
+        setTimeout(hideInfo, 2000); // Nach zwei Sekunden wird die Info ausgeblendet
     }
 
+    // Level pausieren
     pause()
     {
         this.status = STATUS.PAUSED;
@@ -137,17 +138,18 @@ export class Level
         writeInfo("Pausiert");
     }
 
+    // Level nach Pause wieder starten (nicht neu starten)
     resume()
     {
         this.status = STATUS.STARTED;
         this.timer.paused = false;
         this.timer.start();
-        hideInfo();
+        hideInfo(); // PausenInfo wird wieder ausgeblendet
     }
 
     reset()
     {
-        this.objects.forEach(obj => obj.reset());
-        this.cameraPosition = [...this.originalCameraPosition];
+        this.objects.forEach( obj => obj.reset());
+        this.cameraPosition = [...this.originalCameraPosition]; // Kamera-Position wird auf originale Position zurückgesetzt
     }
 }

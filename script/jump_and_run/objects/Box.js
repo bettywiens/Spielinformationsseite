@@ -10,7 +10,7 @@ export class Box extends Rectangle
         this.gravitation = gravity || 0.005;
         this.friction = friction || 0;
         this.velocity = velocity || [0, 0];
-        this.originalVelocity = [...this.velocity];
+        this.originalVelocity = [...this.velocity]
         this.acceleration = 0;
         this.onGround = false;
 
@@ -58,6 +58,7 @@ export class Box extends Rectangle
         this.position[1] += this.velocity[1] * deltaTime;
 
         this.onGround = false;
+        console.log(deltaTime);
     }
 
     push()

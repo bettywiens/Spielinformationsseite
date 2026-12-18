@@ -63,7 +63,8 @@ export class Rectangle
             this.position[0] - this.level.cameraPosition[0], 
             this.position[1] - this.level.cameraPosition[1],
             this.size[0], 
-            this.size[1]);
+            this.size[1]
+        );
     }
 
     overlapsWith(object, offset = [0, 0])
@@ -84,6 +85,6 @@ export class Rectangle
 
     reset()
     {
-        this.position = [...this.originalCameraPosition];
+        this.position = [...this.originalCameraPosition]; // Position wird auf originale Position zurückgesetzt
     }
 }

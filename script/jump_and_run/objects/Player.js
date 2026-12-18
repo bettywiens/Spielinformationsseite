@@ -1,8 +1,4 @@
-import { canvas } from "../canvas.js";
 import { Box } from "./box.js";
-import { Goal } from "/script/jump_and_run/objects/Goal.js";
-// import { camera, levelSize } from "/script/jump_and_run/Level/Level.js";
-
 
 export class Player extends Box
 {
@@ -11,8 +7,8 @@ export class Player extends Box
         super(
             {
             position: options.position,
-            size: options.size,
-            color: "red",
+            size: [50, 50], 
+            color: options.color || "red",
             grav: 0.004,
             friction: 0.2
             },

@@ -30,7 +30,7 @@ function fillLeaderboard()
     let counter = 1;
     let list = localStorage.getItem("leaderboard_list_new");
     let loaded_list = list ? JSON.parse(list) : [];
-    let sorted_list = loaded_list.sort((a, b) => b.score - a.score); // score sortieren
+    let sorted_list = loaded_list.sort((a, b) => b.score - a.score); // score sortieren absteigend
 
 
     for (let items of sorted_list)

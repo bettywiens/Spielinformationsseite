@@ -14,7 +14,7 @@ export const level1 = new Level
             {
                 position: [100, 850],
                 size: [40, 40],
-                color: "red",
+                color: "purple",
             }),
             // new Box(
             // {
@@ -37,7 +37,7 @@ export const level1 = new Level
             new Rectangle(
             {
                 position: [750, 650],
-                size: [30, 10],
+                size: [50, 10],
                 color: "green"
             }),
             new Rectangle(
@@ -52,12 +52,12 @@ export const level1 = new Level
                 size: [250, 10],
                 color: "green"
             }),
-            // new Goal(
-            // {
-            //     position: [700, 600],
-            //     size: [50, 50],
-            //     color: "black"
-            // }),
+            new Goal(
+            {
+                position: [0, 450],
+                size: [50, 50],
+                color: "black"
+            }),
         ],
 
 
